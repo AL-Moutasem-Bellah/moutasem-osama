@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Library Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="ltr-mode">
+
+    <header>
+        <div class="header-side">
+            <button class="assistant-btn" id="assistantBtn">
+                <i class="fa fa-robot"></i> <span id="assistantLabel">Assistant</span>
+            </button>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">العربية</button>
+            <button class="theme-toggle" onclick="toggleDarkMode()">
+                <i id="themeIcon" class="fa fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <h2 class="logo-text">OpenLibrary<span>Pro</span></h2>
+        </div>
+
+        <div class="header-side">
+            <div class="dropdown">
+                <button class="dropbtn" id="browseBtn">Browse <i class="fa fa-caret-down"></i></button>
+                <div class="dropdown-content">
+                    <a href="#" onclick="return false;">Categories</a>
+                    <a href="#" onclick="return false;">Authors</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="heroSection" class="hero">
+        <div id="heroBg" class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+
+        <div class="hero-content">
+            <div id="heroTextContainer" class="fade-up">
+                <h1 id="heroTitle">Loading...</h1>
+                <p id="heroSubtitle"></p>
+                <div class="hero-btns">
+                    <button class="btn-primary" onclick="scrollToContent()">Start Reading</button>
+                    <button class="btn-secondary">Explore Library</button>
+                </div>
+            </div>
+
+            <div id="developersSection" class="dev-container" style="display: none;">
+                <div class="dev-card">
+                    <div class="dev-img-placeholder"></div>
+                    <h4>Osama Taip</h4>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-img-placeholder"></div>
+                    <h4>Basil Mslmani</h4>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-img-placeholder"></div>
+                    <h4>AL_Moutasem Bellah Miia</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container" id="mainContainer"></main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Library</h3>
+                <p>A project aiming to create a web page for every book ever published.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Open Library Pro | Developers: <b>Osama, Basil, Moutasem</b>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
