@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Open Library Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="ltr-mode">
+
+    <header>
+        <div class="header-side">
+            <button class="assistant-btn" id="assistantBtn">
+                <i class="fa fa-robot"></i> <span id="assistantLabel">Assistant</span>
+            </button>
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">العربية</button>
+            <button class="theme-toggle" onclick="toggleDarkMode()">
+                <i id="themeIcon" class="fa fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <h2 class="logo-text">OpenLibrary<span>Pro</span></h2>
+        </div>
+
+        <div class="header-side">
+            <div class="dropdown">
+                <button class="dropbtn" id="browseBtn">Browse <i class="fa fa-caret-down"></i></button>
+                <div class="dropdown-content">
+                    <a href="index.html">Categories</a>
+                    <a href="authors.html">Authors</a>
+                    <a href="admin-login.html">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-panel">
+            <!-- شريط التنقل الجانبي -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-header">
+                    <h3>Admin Panel</h3>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-btn active" onclick="switchTab('add-book')" data-tab="add-book">
+                        <i class="fa fa-plus"></i> Add Book
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('manage-books')" data-tab="manage-books">
+                        <i class="fa fa-list"></i> Manage Books
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('search-book')" data-tab="search-book">
+                        <i class="fa fa-search"></i> Search Book
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <section class="admin-content">
+
+                <!-- تاب إضافة كتاب جديد -->
+                <div id="add-book" class="tab-content active">
+                    <h2>Add New Book</h2>
+                    <form id="addBookForm" class="form-group">
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="bookTitle">Book Title <span class="required">*</span></label>
+                                <input type="text" id="bookTitle" placeholder="Enter book title" required>
+                            </div>
+                            <div class="form-col">
+                                <label for="bookAuthor">Author</label>
+                                <input type="text" id="bookAuthor" placeholder="Enter author name">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="bookRating">Rating (1-5)</label>
+                                <input type="number" id="bookRating" min="1" max="5" placeholder="5" value="5">
+                            </div>
+                            <div class="form-col">
+                                <label for="bookCategory">Category</label>
+                                <select id="bookCategory">
+                                    <option value="trending">Trending</option>
+                                    <option value="science">Science</option>
+                                    <option value="literature">Literature</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="bookImg">Book Cover Image URL <span class="required">*</span></label>
+                                <input type="url" id="bookImg" placeholder="https://example.com/cover.jpg" required>
+                            </div>
+                            <div class="form-col">
+                                <label for="bookLink">Book Link (Optional)</label>
+                                <input type="url" id="bookLink" placeholder="https://example.com/book">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <label for="bookDescEn">Description (English)</label>
+                                <textarea id="bookDescEn" placeholder="Enter English description"></textarea>
+                            </div>
+                            <div class="form-col">
+                                <label for="bookDescAr">Description (Arabic)</label>
+                                <textarea id="bookDescAr" placeholder="أدخل الوصف بالعربية"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fa fa-plus"></i> Add Book
+                        </button>
+                    </form>
+                </div>
+
+                <!-- تاب إدارة الكتب -->
+                <div id="manage-books" class="tab-content">
+                    <h2>Manage Books</h2>
+                    <div class="search-bar">
+                        <input type="text" id="manageSearchInput" placeholder="Search books..." onkeyup="filterBooks()">
+                    </div>
+                    <div id="booksTableContainer" class="books-table-container">
+                        <table class="books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTableBody">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- تاب البحث عن كتاب -->
+                <div id="search-book" class="tab-content">
+                    <h2>Search & Edit Book</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search by title or author..."
+                            onkeyup="searchBooks()">
+                    </div>
+                    <div id="searchResults" class="search-results">
+                        <!-- النتائج ستظهر هنا -->
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal لتعديل الكتاب -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Edit Book</h2>
+            <form id="editBookForm" class="form-group">
+                <input type="hidden" id="editBookId">
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="editBookTitle">Book Title</label>
+                        <input type="text" id="editBookTitle" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="editBookAuthor">Author</label>
+                        <input type="text" id="editBookAuthor" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="editBookRating">Rating (1-5)</label>
+                        <input type="number" id="editBookRating" min="1" max="5" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="editBookCategory">Category</label>
+                        <select id="editBookCategory" required>
+                            <option value="trending">Trending</option>
+                            <option value="science">Science</option>
+                            <option value="literature">Literature</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="editBookImg">Cover Image URL</label>
+                        <input type="url" id="editBookImg" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="editBookLink">Book Link</label>
+                        <input type="url" id="editBookLink">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="editBookDescEn">Description (English)</label>
+                        <textarea id="editBookDescEn" required></textarea>
+                    </div>
+                    <div class="form-col">
+                        <label for="editBookDescAr">Description (Arabic)</label>
+                        <textarea id="editBookDescAr" required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-submit">Save Changes</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Library</h3>
+                <p>A project aiming to create a web page for every book ever published.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Open Library Pro | Developers: <b>Osama, Basil, Moutasem</b>
+        </div>
+    </footer>
+
+    <script src="js/admin-auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // التحقق من تسجيل الدخول عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function () {
+            checkAuthAndRedirect();
+        });
+
+        // معالجة تسجيل الخروج
+        function handleLogout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                logout();
+                window.location.href = 'admin-login.html';
+            }
+        }
+    </script>
+</body>
+
+</html>
