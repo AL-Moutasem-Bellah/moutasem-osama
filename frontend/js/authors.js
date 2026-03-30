@@ -2,13 +2,27 @@
 
 function renderBooksByAuthors() {
     const container = document.getElementById('mainContainer');
-    if (!container) return;
+    if (!container) {
+        // #region agent log
+        fetch('http://127.0.0.1:7880/ingest/6dc54796-89b2-4059-b520-49004eea00bf', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '3e0550' }, body: JSON.stringify({ sessionId: '3e0550', runId: 'pre-fix', hypothesisId: 'H5', location: 'frontend/js/authors.js:renderBooksByAuthors', message: 'mainContainer not found', data: { currentLang }, timestamp: Date.now() }) }).catch(() => { });
+        // #endregion
+        return;
+    }
 
     container.innerHTML = '';
     const t = translations[currentLang];
 
     // 1. تجميع كل الكتب من كافة الفئات في قائمة واحدة
     const allBooks = Object.values(booksData).flat();
+    let __sampleBook = null;
+    if (allBooks.length > 0) __sampleBook = allBooks[0];
+    const __sampleHasDesc = !!(__sampleBook && __sampleBook.desc);
+    const __sampleDescKeys = __sampleHasDesc ? Object.keys(__sampleBook.desc) : [];
+    const __sampleDescForLang = __sampleHasDesc ? __sampleBook.desc[currentLang] : null;
+    const __sampleDescLen = (typeof __sampleDescForLang === 'string') ? __sampleDescForLang.length : null;
+    // #region agent log
+    fetch('http://127.0.0.1:7880/ingest/6dc54796-89b2-4059-b520-49004eea00bf', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '3e0550' }, body: JSON.stringify({ sessionId: '3e0550', runId: 'pre-fix', hypothesisId: 'H3', location: 'frontend/js/authors.js:renderBooksByAuthors', message: 'state before author render', data: { currentLang, allBooksCount: allBooks.length, sampleBookId: __sampleBook && __sampleBook.id, sampleHasDesc: __sampleHasDesc, sampleDescKeys: __sampleDescKeys, sampleDescLen: __sampleDescLen }, timestamp: Date.now() }) }).catch(() => { });
+    // #endregion
 
     // 2. تنظيم الكتب حسب اسم المؤلف
     const authorsMap = {};
