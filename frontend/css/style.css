@@ -45,6 +45,8 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    flex-wrap: wrap;
+    overflow: visible;
 }
 
 .logo-text {
@@ -78,6 +80,10 @@ header {
 }
 
 /* القوائم المنسدلة */
+header {
+    overflow: visible;
+}
+
 .dropdown {
     position: relative;
     display: inline-block;
@@ -89,8 +95,12 @@ header {
     background-color: var(--card-bg);
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-    z-index: 1;
+    z-index: 100;
     border-radius: 5px;
+    overflow: visible;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
 }
 
 .dropdown-content a {
@@ -104,7 +114,6 @@ header {
     display: block;
 }
 
-/* --- قسم الهيرو (Hero Section) --- */
 .hero {
     position: relative;
     height: 500px;
@@ -401,6 +410,17 @@ header {
 .category-section {
     padding: 40px 5%;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+.category-section.category-highlighted {
+    background-color: rgba(225, 220, 197, 0.15);
+    border-left: 4px solid var(--primary-color);
+    padding-left: calc(5% - 4px);
+}
+
+body.dark-mode .category-section.category-highlighted {
+    background-color: rgba(2, 89, 139, 0.2);
 }
 
 .category-title {
@@ -604,4 +624,505 @@ footer {
     color: var(--text-color);
     transform: translateY(-5px);
     display: inline-block;
+}
+
+/* ==================== Search Bar for Authors Page ==================== */
+
+.search-bar-wrapper {
+    position: relative;
+    padding: 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    gap: 2rem;
+}
+
+.search-bar-container {
+    flex: 1;
+}
+
+.search-bar-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.authors-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.authors-search-input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+.btn-toggle-history {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle-history:hover {
+    transform: scale(1.2);
+    color: #ff6b6b;
+}
+
+.authors-search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+}
+
+.authors-search-result-item {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.authors-search-result-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.authors-search-result-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.authors-search-result-info {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.authors-search-result-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.authors-search-result-author {
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+/* ==================== Search History Sidebar ==================== */
+
+.authors-search-history-sidebar {
+    width: 300px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.authors-search-history-sidebar h3 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+.search-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-history-item {
+    padding: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    border-left: 3px solid transparent;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-history-item:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-left-color: #ffd700;
+    transform: translateX(5px);
+}
+
+.search-history-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-clear-history-authors {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-clear-history-authors:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.2) 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-clear-history-authors:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.logo-link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* ==================== Header Search Bar ==================== */
+
+.search-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.search-toggle-btn:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.header-search-bar-wrapper {
+    width: 100%;
+    background-color: var(--accent-color);
+    padding: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.header-search-bar input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+.header-search-bar input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(2, 89, 139, 0.1);
+}
+
+.header-search-bar input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+.btn-close-search {
+    background: transparent;
+    border: none;
+    color: #dc3545;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+}
+
+.btn-close-search:hover {
+    transform: scale(1.2);
+}
+
+/* Dark Mode for Header Search */
+body.dark-mode .header-search-bar-wrapper {
+    background-color: var(--accent-color);
+    border-bottom-color: var(--primary-color);
+}
+
+body.dark-mode .header-search-bar input {
+    background-color: #444;
+    color: var(--text-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .header-search-bar input::placeholder {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* ==================== Header Search Results Section ==================== */
+
+.header-search-results-section {
+    padding: 2rem;
+    background-color: var(--bg-color);
+    border-bottom: 2px solid var(--primary-color);
+    animation: slideDown 0.3s ease-out;
+}
+
+.header-search-results-section#headerSearchResultsSection {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* ==================== Global Search Section ==================== */
+
+.global-search-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #01487a 100%);
+    padding: 3rem 1.5rem;
+    color: white;
+    text-align: center;
+}
+
+.search-container-main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.global-search-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.search-bar-global {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    margin-bottom: 2rem;
+}
+
+.search-icon {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.search-bar-global input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: transparent;
+}
+
+.search-bar-global input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+.btn-clear-global {
+    background: transparent;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-clear-global:hover {
+    transform: scale(1.2);
+}
+
+.global-search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+.global-search-result-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-search-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.global-search-result-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.global-search-result-info {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.global-search-result-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.global-search-result-author {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.global-search-result-rating {
+    font-size: 0.8rem;
+    color: #ffc107;
+}
+
+.global-search-read-btn {
+    width: calc(100% - 2rem);
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 1rem 1rem 1rem;
+}
+
+.global-search-read-btn:hover {
+    background-color: #015a7d;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(2, 89, 139, 0.3);
+}
+
+.global-search-read-btn:active {
+    transform: scale(0.98);
+}
+
+.global-search-read-btn i {
+    font-size: 1rem;
+}
+
+.global-search-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+}
+
+/* Dark Mode for Global Search */
+body.dark-mode .search-bar-global {
+    background-color: var(--card-bg);
+}
+
+body.dark-mode .search-bar-global input {
+    color: var(--text-color);
+}
+
+body.dark-mode .global-search-result-card {
+    background-color: var(--card-bg);
+}
+
+body.dark-mode .global-search-read-btn {
+    background-color: #015a7d;
+}
+
+body.dark-mode .global-search-read-btn:hover {
+    background-color: #02598b;
+    box-shadow: 0 4px 12px rgba(2, 89, 139, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .global-search-section {
+        padding: 2rem 1rem;
+    }
+
+    .global-search-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .search-bar-global {
+        padding: 0.75rem 1rem;
+    }
+
+    .global-search-results {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
 }

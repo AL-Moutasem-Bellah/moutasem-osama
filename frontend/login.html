@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Open Library Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="ltr-mode">
+    <header>
+        <div class="header-side">
+            <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">العربية</button>
+            <button class="theme-toggle" onclick="toggleDarkMode()">
+                <i id="themeIcon" class="fa fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <a href="index.html" class="logo-link">
+                <h2 class="logo-text">OpenLibrary<span>Pro</span></h2>
+            </a>
+        </div>
+
+        <div class="header-side">
+            <!-- اترك فارغاً أو أضف خيارات أخرى -->
+        </div>
+    </header>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1 id="loginTitle">Sign In</h1>
+                    <p id="loginSubtitle">Welcome back to Open Library Pro</p>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username" id="usernameLabel">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" id="passwordLabel">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+                </form>
+
+                <div class="login-divider">
+                    <span id="orText">OR</span>
+                </div>
+
+                <!-- نموذج إنشاء حساب -->
+                <form id="signupForm" class="signup-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signupUsername" id="signupUsernameLabel">Username</label>
+                        <input type="text" id="signupUsername" name="signupUsername" placeholder="Choose a username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword" id="signupPasswordLabel">Password</label>
+                        <input type="password" id="signupPassword" name="signupPassword" placeholder="Create a password"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" id="confirmPasswordLabel">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="btn-signup" id="signupBtn">Create Account</button>
+                </form>
+
+                <div class="login-toggle">
+                    <p id="toggleText">Don't have an account? <a href="#" id="toggleLink">Sign up</a></p>
+                </div>
+
+                <div id="messageBox" class="message-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>

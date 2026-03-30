@@ -56,7 +56,8 @@ const translations = {
         dropdownMenu: {
             categories: "Categories",
             authors: "Authors"
-        }
+        },
+        searchPageTitle: "Search Books"
     },
     ar: {
         title: "المكتبة الرقمية برو",
@@ -102,7 +103,8 @@ const translations = {
         dropdownMenu: {
             categories: "الفئات",
             authors: "المؤلفون"
-        }
+        },
+        searchPageTitle: "البحث عن الكتب"
     }
 };
 
@@ -389,6 +391,131 @@ function hasLoadedBooks() {
     return Object.values(booksData).some(arr => Array.isArray(arr) && arr.length > 0);
 }
 
+/* ==================== Global Search Functions ==================== */
+
+// التحكم بظهور/إخفاء شريط البحث في الـ Header
+function toggleSearchBar() {
+    const wrapper = document.getElementById('headerSearchBarWrapper');
+    const input = document.getElementById('headerGlobalSearchInput');
+
+    if (wrapper.style.display === 'none' || wrapper.style.display === '') {
+        wrapper.style.display = 'block';
+        input.focus();
+    } else {
+        wrapper.style.display = 'none';
+        closeHeaderSearchBar();
+    }
+}
+
+// إغلاق شريط البحث
+function closeHeaderSearchBar() {
+    const wrapper = document.getElementById('headerSearchBarWrapper');
+    const input = document.getElementById('headerGlobalSearchInput');
+    wrapper.style.display = 'none';
+    input.value = '';
+    document.getElementById('globalSearchResults').innerHTML = '';
+}
+
+// البحث من شريط البحث في Header
+async function performHeaderSearch() {
+    const query = document.getElementById('headerGlobalSearchInput').value.trim();
+    await performGlobalSearch(query);
+}
+
+// دالة البحث العامة المعدّلة
+async function performGlobalSearch(query = null) {
+    if (query === null) {
+        query = document.getElementById('globalSearchInput')?.value.trim() || '';
+    }
+
+    const resultsContainer = document.getElementById('globalSearchResults');
+    const resultsSection = document.getElementById('headerSearchResultsSection');
+    const clearBtn = document.querySelector('.btn-clear-global');
+
+    if (!query) {
+        resultsContainer.innerHTML = '';
+        if (resultsSection) resultsSection.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        return;
+    }
+
+    if (resultsSection) resultsSection.style.display = 'block';
+    if (clearBtn) clearBtn.style.display = 'block';
+    resultsContainer.innerHTML = '<div class="global-search-empty">جاري البحث...</div>';
+
+    try {
+        const token = localStorage.getItem('userToken');
+        const headers = {
+            'Content-Type': 'application/json'
+        };
+
+        if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const response = await fetch(`${API_BASE_URL}/books/search/?q=${encodeURIComponent(query)}`, {
+            method: 'GET',
+            headers: headers
+        });
+
+        if (response.ok) {
+            const books = await response.json();
+            renderGlobalSearchResults(books);
+        } else {
+            resultsContainer.innerHTML = '<div class="global-search-empty">خطأ في البحث. حاول مرة أخرى.</div>';
+        }
+    } catch (error) {
+        console.error('Search error:', error);
+        resultsContainer.innerHTML = '<div class="global-search-empty">خطأ في الاتصال بالخادم.</div>';
+    }
+}
+
+function renderGlobalSearchResults(books) {
+    const resultsContainer = document.getElementById('globalSearchResults');
+
+    if (books.length === 0) {
+        resultsContainer.innerHTML = '<div class="global-search-empty">لم يتم العثور على نتائج</div>';
+        return;
+    }
+
+    resultsContainer.innerHTML = '';
+
+    books.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'global-search-result-card';
+
+        const stars = Array(5).fill(0).map((_, i) =>
+            `<i class="fa fa-star ${i < (book.avg_rating || 0) ? '' : 'far'}"></i>`
+        ).join('');
+
+        const bookUrl = book.url || '#';
+        const readBtnText = currentLang === 'ar' ? 'إقرأ الآن' : 'Read Now';
+
+        card.innerHTML = `
+            <img src="${book.img_url || 'https://via.placeholder.com/200x300?text=No+Cover'}" alt="${book.title}" class="global-search-result-img">
+            <div class="global-search-result-info">
+                <div class="global-search-result-title">${book.title}</div>
+                <div class="global-search-result-author">بقلم: ${book.author}</div>
+                <div class="global-search-result-rating">${stars}</div>
+            </div>
+            <button class="global-search-read-btn" onclick="window.open('${bookUrl}')" title="${readBtnText}">
+                <i class="fa fa-book"></i> ${readBtnText}
+            </button>
+        `;
+
+        resultsContainer.appendChild(card);
+    });
+}
+
+function clearGlobalSearch() {
+    document.getElementById('globalSearchInput').value = '';
+    document.getElementById('globalSearchResults').innerHTML = '';
+    const resultsSection = document.getElementById('headerSearchResultsSection');
+    if (resultsSection) resultsSection.style.display = 'none';
+    document.querySelector('.btn-clear-global').style.display = 'none';
+    document.getElementById('globalSearchInput').focus();
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     loadBooksFromLocalStorage();
     await loadTranslationsFromBackend();
@@ -411,12 +538,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     applyLanguage(currentLang);
     if (isDarkMode) document.body.classList.add('dark-mode');
 
-    if (typeof renderBooksByAuthors === 'function') {
-        renderBooksByAuthors();
-    } else {
-        renderBooks();
+    try {
+        if (typeof renderBooksByAuthors === 'function') {
+            renderBooksByAuthors();
+        } else {
+            renderBooks();
+        }
+        startHeroSlider();
+    } catch (err) {
+        console.error('Error rendering books:', err);
     }
-    startHeroSlider();
 });
 
 /* ==================== 3. الوظائف ==================== */
@@ -444,11 +575,16 @@ function applyLanguage(lang) {
     document.getElementById('browseBtn').innerHTML = `${t.browse} <i class="fa fa-caret-down"></i>`;
     document.getElementById('assistantLabel').textContent = t.assistant;
 
-    // ترجمة القائمة المنسدلة
+    // ترجمة الـ dropdown links
     const dropdownLinks = document.querySelectorAll('.dropdown-content a');
-    if (dropdownLinks.length >= 2) {
-        dropdownLinks[0].textContent = t.dropdownMenu.categories;
-        dropdownLinks[1].textContent = t.dropdownMenu.authors;
+    if (dropdownLinks.length >= 1) {
+        dropdownLinks[0].textContent = lang === 'en' ? 'Categories' : 'الفئات';
+        if (dropdownLinks[1]) {
+            dropdownLinks[1].textContent = lang === 'en' ? 'Authors' : 'المؤلفون';
+        }
+        if (dropdownLinks[2]) {
+            dropdownLinks[2].textContent = lang === 'en' ? 'Login' : 'تسجيل الدخول';
+        }
     }
 
     document.querySelector('.logo-text').innerHTML = `OpenLibrary<span>Pro</span>`;
@@ -460,6 +596,12 @@ function applyLanguage(lang) {
     }
     document.querySelector('.btn-primary').textContent = t.startReading;
     document.querySelector('.btn-secondary').textContent = t.explore;
+
+    // تحديث عنوان البحث
+    const searchTitle = document.getElementById('searchPageTitle');
+    if (searchTitle) {
+        searchTitle.textContent = t.searchPageTitle;
+    }
 
     // الفوتر
     const footerH3 = document.querySelectorAll('.footer-section h3');

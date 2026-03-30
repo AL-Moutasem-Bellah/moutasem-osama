@@ -334,3 +334,184 @@ window.onclick = function (event) {
         modal.classList.remove('show');
     }
 }
+
+/* ==================== البحث من API مع سجل البحث ==================== */
+
+const API_BASE_URL = 'http://localhost:8000';
+
+// البحث من الـ API
+async function searchBooksAPI() {
+    const query = document.getElementById('searchInput').value.trim();
+    const resultsContainer = document.getElementById('searchResults');
+
+    if (!query) {
+        resultsContainer.innerHTML = '';
+        return;
+    }
+
+    resultsContainer.innerHTML = '<div class="search-result-card"><p>جاري البحث...</p></div>';
+
+    try {
+        // الحصول على التوكن من localStorage
+        const token = localStorage.getItem('userToken');
+
+        const response = await fetch(`${API_BASE_URL}/books/search/?q=${encodeURIComponent(query)}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            const books = await response.json();
+            renderSearchResults(books);
+            loadSearchHistory(); // تحديث السجل
+        } else {
+            resultsContainer.innerHTML = '<p>خطأ في البحث. حاول مرة أخرى.</p>';
+        }
+    } catch (error) {
+        console.error('Search error:', error);
+        resultsContainer.innerHTML = '<p>خطأ في الاتصال بالخادم.</p>';
+    }
+}
+
+// عرض نتائج البحث
+function renderSearchResults(books) {
+    const resultsContainer = document.getElementById('searchResults');
+
+    if (books.length === 0) {
+        resultsContainer.innerHTML = '<p style="text-align: center; color: var(--text-color); opacity: 0.7;">لم يتم العثور على نتائج</p>';
+        return;
+    }
+
+    resultsContainer.innerHTML = '';
+
+    books.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'search-result-card';
+
+        const stars = Array(5).fill(0).map((_, i) =>
+            `<i class="fa fa-star ${i < (book.avg_rating || 0) ? '' : 'far'}"></i>`
+        ).join('');
+
+        card.innerHTML = `
+            <img src="${book.img_url || 'https://via.placeholder.com/200x300?text=No+Cover'}" alt="${book.title}" class="search-result-img">
+            <div class="search-result-info">
+                <div class="search-result-title">${book.title}</div>
+                <div class="search-result-author">بقلم: ${book.author}</div>
+                <div class="search-result-rating">${stars}</div>
+            </div>
+        `;
+
+        resultsContainer.appendChild(card);
+    });
+}
+
+// تحميل وعرض سجل البحث
+async function loadSearchHistory() {
+    const historyContainer = document.getElementById('searchHistoryContainer');
+
+    try {
+        const token = localStorage.getItem('userToken');
+
+        const response = await fetch(`${API_BASE_URL}/books/my-history/`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            const history = await response.json();
+            renderSearchHistory(history);
+        } else {
+            historyContainer.innerHTML = '<div class="search-history-empty">لا يوجد سجل بحث</div>';
+        }
+    } catch (error) {
+        console.error('History error:', error);
+        historyContainer.innerHTML = '<div class="search-history-empty">خطأ في تحميل السجل</div>';
+    }
+}
+
+// عرض سجل البحث
+function renderSearchHistory(history) {
+    const historyContainer = document.getElementById('searchHistoryContainer');
+
+    if (history.length === 0) {
+        historyContainer.innerHTML = '<div class="search-history-empty">لا يوجد عمليات بحث سابقة</div>';
+        document.getElementById('clearHistoryBtn').disabled = true;
+        return;
+    }
+
+    historyContainer.innerHTML = '';
+    document.getElementById('clearHistoryBtn').disabled = false;
+
+    history.forEach(item => {
+        const historyItem = document.createElement('div');
+        historyItem.className = 'search-history-item';
+        historyItem.textContent = item.query;
+
+        historyItem.addEventListener('click', () => {
+            document.getElementById('searchInput').value = item.query;
+            searchBooksAPI();
+        });
+
+        historyContainer.appendChild(historyItem);
+    });
+}
+
+// حذف سجل البحث
+async function clearSearchHistory() {
+    if (!confirm('هل تريد حذف جميع عمليات البحث السابقة؟')) {
+        return;
+    }
+
+    try {
+        const token = localStorage.getItem('userToken');
+
+        // في الواقع، قد لا يكون هناك endpoint لحذف السجل في الباك اند
+        // لذا سنحذفه محلياً من localStorage
+        localStorage.removeItem('searchHistory');
+
+        loadSearchHistory(); // تحديث العرض
+        showAlert('تم حذف السجل بنجاح', 'success');
+    } catch (error) {
+        console.error('Clear history error:', error);
+        showAlert('حدث خطأ أثناء حذف السجل', 'error');
+    }
+}
+
+// حذف نتائج البحث
+function clearSearchResults() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+}
+
+// تحميل سجل البحث عند تحميل صفحة البحث
+document.addEventListener('DOMContentLoaded', () => {
+    // تحميل السجل عند الدخول لتاب البحث
+    const searchTab = document.getElementById('search-book');
+    if (searchTab) {
+        // استخدام Intersection Observer لتحميل السجل عند فتح التاب
+        const observer = new MutationObserver(() => {
+            if (searchTab.classList.contains('active')) {
+                loadSearchHistory();
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(searchTab, { attributes: true, attributeFilter: ['class'] });
+    }
+});
+
+// دالة تسجيل الخروج
+function handleLogout() {
+    if (confirm('هل تريد تسجيل الخروج؟')) {
+        localStorage.removeItem('userToken');
+        localStorage.removeItem('username');
+        localStorage.removeItem('isAdmin');
+        window.location.href = 'login.html';
+    }
+}

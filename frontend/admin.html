@@ -28,12 +28,15 @@
         </div>
 
         <div class="header-side">
+            <button class="logout-btn" onclick="handleLogout()">
+                <i class="fa fa-sign-out"></i> <span id="logoutLabel">Logout</span>
+            </button>
             <div class="dropdown">
                 <button class="dropbtn" id="browseBtn">Browse <i class="fa fa-caret-down"></i></button>
                 <div class="dropdown-content">
                     <a href="index.html">Categories</a>
                     <a href="authors.html">Authors</a>
-                    <a href="admin-login.html">Admin Login</a>
+                    <a href="login.html">Admin Login</a>
                 </div>
             </div>
         </div>
@@ -147,13 +150,31 @@
 
                 <!-- تاب البحث عن كتاب -->
                 <div id="search-book" class="tab-content">
-                    <h2>Search & Edit Book</h2>
-                    <div class="search-bar">
-                        <input type="text" id="searchInput" placeholder="Search by title or author..."
-                            onkeyup="searchBooks()">
-                    </div>
-                    <div id="searchResults" class="search-results">
-                        <!-- النتائج ستظهر هنا -->
+                    <div class="search-page-container">
+                        <div class="search-main">
+                            <h2 id="searchTitle">Search Books</h2>
+                            <div class="search-bar-large">
+                                <input type="text" id="searchInput"
+                                    placeholder="Search by title, author, or description..." onkeyup="searchBooksAPI()">
+                                <button class="btn-clear-search" onclick="clearSearchResults()" style="display: none;">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </div>
+                            <div id="searchResults" class="search-results">
+                                <!-- النتائج ستظهر هنا -->
+                            </div>
+                        </div>
+
+                        <!-- شريط جانبي لسجل البحث -->
+                        <aside class="search-history-sidebar">
+                            <h3 id="historyTitle">Search History</h3>
+                            <div id="searchHistoryContainer" class="search-history-list">
+                                <!-- سجل البحث سيظهر هنا -->
+                            </div>
+                            <button class="btn-clear-history" onclick="clearSearchHistory()" id="clearHistoryBtn">
+                                <i class="fa fa-trash"></i> <span id="clearHistoryLabel">Clear History</span>
+                            </button>
+                        </aside>
                     </div>
                 </div>
 

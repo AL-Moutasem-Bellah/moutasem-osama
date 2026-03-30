@@ -87,3 +87,175 @@ function renderBooksByAuthors() {
 
 // استبدال دالة الرندر الأساسية عند تحميل صفحة المؤلفين
 window.renderBooks = renderBooksByAuthors;
+
+/* ==================== البحث من API مع سجل البحث في صفحة المؤلفين ==================== */
+
+const API_BASE_URL = 'http://localhost:8000';
+
+// إظهار/إخفاء شريط البحث عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', () => {
+    // إظهار شريط البحث
+    const searchWrapper = document.getElementById('searchBarWrapper');
+    if (searchWrapper) {
+        searchWrapper.style.display = 'flex';
+        loadAuthorsSearchHistory();
+    }
+});
+
+// البحث من الـ API
+async function searchBooksAuthors() {
+    const query = document.getElementById('authorsSearchInput').value.trim();
+    const resultsContainer = document.getElementById('authorsSearchResults');
+
+    if (!query) {
+        resultsContainer.style.display = 'none';
+        resultsContainer.innerHTML = '';
+        return;
+    }
+
+    resultsContainer.style.display = 'grid';
+    resultsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem;">البحث جاري...</div>';
+
+    try {
+        // الحصول على التوكن من localStorage
+        const token = localStorage.getItem('userToken');
+
+        const response = await fetch(`${API_BASE_URL}/books/search/?q=${encodeURIComponent(query)}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            const books = await response.json();
+            renderAuthorsSearchResults(books);
+            loadAuthorsSearchHistory(); // تحديث السجل
+        } else {
+            resultsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem;">خطأ في البحث</div>';
+        }
+    } catch (error) {
+        console.error('Search error:', error);
+        resultsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem;">خطأ في الاتصال</div>';
+    }
+}
+
+// عرض نتائج البحث
+function renderAuthorsSearchResults(books) {
+    const resultsContainer = document.getElementById('authorsSearchResults');
+
+    if (books.length === 0) {
+        resultsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-color); opacity: 0.7;">لم يتم العثور على نتائج</div>';
+        return;
+    }
+
+    resultsContainer.innerHTML = '';
+
+    books.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'authors-search-result-item';
+
+        const stars = Array(5).fill(0).map((_, i) =>
+            `<i class="fa fa-star ${i < (book.avg_rating || 0) ? '' : 'far'}"></i>`
+        ).join('');
+
+        card.innerHTML = `
+            <img src="${book.img_url || 'https://via.placeholder.com/200x300?text=No+Cover'}" alt="${book.title}" class="authors-search-result-img">
+            <div class="authors-search-result-info">
+                <div class="authors-search-result-title">${book.title}</div>
+                <div class="authors-search-result-author">${book.author}</div>
+                <div>${stars}</div>
+            </div>
+        `;
+
+        resultsContainer.appendChild(card);
+    });
+}
+
+// تحميل وعرض سجل البحث
+async function loadAuthorsSearchHistory() {
+    const historyContainer = document.getElementById('authorsSearchHistoryContainer');
+
+    try {
+        const token = localStorage.getItem('userToken');
+
+        if (!token) {
+            historyContainer.innerHTML = '<div class="search-history-empty">سجل دخولك لمشاهدة السجل</div>';
+            return;
+        }
+
+        const response = await fetch(`${API_BASE_URL}/books/my-history/`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            const history = await response.json();
+            renderAuthorsSearchHistory(history);
+        } else {
+            historyContainer.innerHTML = '<div class="search-history-empty">لا يوجد سجل بحث</div>';
+        }
+    } catch (error) {
+        console.error('History error:', error);
+        historyContainer.innerHTML = '<div class="search-history-empty">خطأ في تحميل السجل</div>';
+    }
+}
+
+// عرض سجل البحث
+function renderAuthorsSearchHistory(history) {
+    const historyContainer = document.getElementById('authorsSearchHistoryContainer');
+    const clearBtn = document.querySelector('.btn-clear-history-authors');
+
+    if (history.length === 0) {
+        historyContainer.innerHTML = '<div class="search-history-empty">لا يوجد عمليات بحث</div>';
+        if (clearBtn) clearBtn.disabled = true;
+        return;
+    }
+
+    historyContainer.innerHTML = '';
+    if (clearBtn) clearBtn.disabled = false;
+
+    history.forEach(item => {
+        const historyItem = document.createElement('div');
+        historyItem.className = 'search-history-item';
+        historyItem.textContent = item.query;
+
+        historyItem.addEventListener('click', () => {
+            document.getElementById('authorsSearchInput').value = item.query;
+            searchBooksAuthors();
+        });
+
+        historyContainer.appendChild(historyItem);
+    });
+}
+
+// حذف سجل البحث
+async function clearSearchHistoryAuthors() {
+    if (!confirm('هل تريد حذف جميع عمليات البحث السابقة؟')) {
+        return;
+    }
+
+    try {
+        localStorage.removeItem('searchHistory');
+        loadAuthorsSearchHistory(); // تحديث العرض
+        alert('تم حذف السجل بنجاح');
+    } catch (error) {
+        console.error('Clear history error:', error);
+        alert('حدث خطأ أثناء حذف السجل');
+    }
+}
+
+// تبديل الشريط الجانبي لسجل البحث
+function toggleSearchHistorySidebar() {
+    const sidebar = document.getElementById('authorsSearchHistory');
+    if (sidebar.style.display === 'none' || sidebar.style.display === '') {
+        sidebar.style.display = 'block';
+        loadAuthorsSearchHistory();
+    } else {
+        sidebar.style.display = 'none';
+    }
+}

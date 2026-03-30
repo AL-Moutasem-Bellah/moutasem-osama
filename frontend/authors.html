@@ -71,6 +71,32 @@
         </div>
     </section>
 
+    <div class="search-bar-wrapper" id="searchBarWrapper" style="display: none;">
+        <div class="search-bar-container">
+            <div class="search-bar-main">
+                <input type="text" id="authorsSearchInput" placeholder="Search by title, author, or description..."
+                    onkeyup="searchBooksAuthors()" class="authors-search-input">
+                <button class="btn-toggle-history" onclick="toggleSearchHistorySidebar()" id="toggleHistoryBtn">
+                    <i class="fa fa-history"></i>
+                </button>
+            </div>
+            <div id="authorsSearchResults" class="authors-search-results" style="display: none;">
+                <!-- نتائج البحث ستظهر هنا -->
+            </div>
+        </div>
+
+        <!-- شريط جانبي لسجل البحث -->
+        <aside class="authors-search-history-sidebar" id="authorsSearchHistory" style="display: none;">
+            <h3>Search History</h3>
+            <div id="authorsSearchHistoryContainer" class="search-history-list">
+                <!-- سجل البحث سيظهر هنا -->
+            </div>
+            <button class="btn-clear-history-authors" onclick="clearSearchHistoryAuthors()">
+                <i class="fa fa-trash"></i> Clear History
+            </button>
+        </aside>
+    </div>
+
     <main class="main-container" id="mainContainer"></main>
 
     <footer>
