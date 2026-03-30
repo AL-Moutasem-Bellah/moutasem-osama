@@ -605,3 +605,583 @@ footer {
     transform: translateY(-5px);
     display: inline-block;
 }
+
+/* ==================== Header Search Bar ==================== */
+
+.search-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.search-toggle-btn:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.header-search-bar-wrapper {
+    width: 100%;
+    background-color: var(--accent-color);
+    padding: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.header-search-bar input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+.header-search-bar input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(2, 89, 139, 0.1);
+}
+
+.header-search-bar input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+.btn-close-search {
+    background: transparent;
+    border: none;
+    color: #dc3545;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+}
+
+.btn-close-search:hover {
+    transform: scale(1.2);
+}
+
+/* Dark Mode for Header Search */
+body.dark-mode .header-search-bar input {
+    background-color: #444;
+    color: var(--text-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .header-search-bar input::placeholder {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* ==================== Header Search Results Section ==================== */
+
+.header-search-results-section {
+    padding: 2rem;
+    background-color: var(--bg-color);
+    border-bottom: 2px solid var(--primary-color);
+    animation: slideDown 0.3s ease-out;
+}
+
+.header-search-results-section#headerSearchResultsSection {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* ==================== Global Search Section ==================== */
+
+.global-search-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #01487a 100%);
+    padding: 3rem 1.5rem;
+}
+
+.global-search-section h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.search-container-main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search-bar-global {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.search-icon {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.search-bar-global input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.btn-clear-global {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.btn-clear-global:hover {
+    color: #666;
+}
+
+.global-search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.global-search-result-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-search-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.global-search-result-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.global-search-result-info {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.global-search-result-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.global-search-result-author {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.global-search-result-rating {
+    font-size: 0.8rem;
+    color: #ffc107;
+}
+
+.global-search-read-btn {
+    width: calc(100% - 2rem);
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 1rem 1rem 1rem;
+}
+
+.global-search-read-btn:hover {
+    background-color: #015a7d;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(2, 89, 139, 0.3);
+}
+
+.global-search-read-btn:active {
+    transform: scale(0.98);
+}
+
+.global-search-read-btn i {
+    font-size: 1rem;
+}
+
+.global-search-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+}
+
+/* Dark Mode for Global Search */
+body.dark-mode .search-bar-global {
+    background-color: var(--card-bg);
+}
+
+body.dark-mode .search-bar-global input {
+    color: var(--text-color);
+}
+
+body.dark-mode .global-search-result-card {
+    background-color: var(--card-bg);
+}
+
+body.dark-mode .global-search-read-btn {
+    background-color: #015a7d;
+}
+
+body.dark-mode .global-search-read-btn:hover {
+    background-color: #02598b;
+    box-shadow: 0 4px 12px rgba(2, 89, 139, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .global-search-section {
+        padding: 2rem 1rem;
+    }
+
+    .global-search-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .search-bar-global {
+        padding: 0.75rem 1rem;
+    }
+
+    .global-search-results {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+}
+
+/* ==================== Smart Assistant Chat Panel ==================== */
+
+.assistant-chat-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    max-height: 500px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    border: 2px solid var(--primary-color);
+    transform: translateY(400px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+.assistant-chat-panel.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    animation: slidUpFromBottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slidUpFromBottom {
+    from {
+        transform: translateY(400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.assistant-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #015a7d 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.assistant-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.assistant-close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.assistant-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.assistant-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--bg-color);
+}
+
+.assistant-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.assistant-messages::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 10px;
+}
+
+.assistant-messages::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.assistant-messages::-webkit-scrollbar-thumb:hover {
+    background: #014f6a;
+}
+
+.assistant-message {
+    display: flex;
+    animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.assistant-message p {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message p {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 8px 8px 0 8px;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.bot-message p {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 8px 8px 8px 0;
+}
+
+.assistant-greeting {
+    justify-content: flex-start;
+}
+
+.assistant-greeting p {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+}
+
+.assistant-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-color);
+    border-radius: 0 0 12px 12px;
+}
+
+.assistant-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.assistant-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(2, 89, 139, 0.2);
+    border-color: #015a7d;
+}
+
+.assistant-input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+.assistant-send-btn {
+    padding: 10px 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+}
+
+.assistant-send-btn:hover {
+    background-color: #015a7d;
+    transform: scale(1.05);
+}
+
+.assistant-send-btn:active {
+    transform: scale(0.95);
+}
+
+/* Dark Mode for Assistant */
+body.dark-mode .assistant-chat-panel {
+    background-color: var(--card-bg);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .user-message p {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+body.dark-mode .bot-message p {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .assistant-greeting p {
+    background-color: var(--bg-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .assistant-input {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+}
+
+body.dark-mode .assistant-input:focus {
+    box-shadow: 0 0 0 2px rgba(2, 89, 139, 0.3);
+}
+
+/* Responsive for Assistant */
+@media (max-width: 768px) {
+    .assistant-chat-panel {
+        width: 320px;
+        bottom: 10px;
+        right: 10px;
+        max-height: 450px;
+    }
+
+    .assistant-messages {
+        max-height: 300px;
+    }
+
+    .assistant-message p {
+        max-width: 85%;
+        font-size: 0.85rem;
+    }
+
+    .assistant-header h3 {
+        font-size: 1rem;
+    }
+}

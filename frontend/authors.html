@@ -13,6 +13,9 @@
 
     <header>
         <div class="header-side">
+            <button class="search-toggle-btn" onclick="toggleSearchBar()" id="searchToggleBtn">
+                <i class="fa fa-search"></i>
+            </button>
             <button class="assistant-btn" id="assistantBtn">
                 <i class="fa fa-robot"></i> <span id="assistantLabel">Assistant</span>
             </button>
@@ -36,6 +39,24 @@
             </div>
         </div>
     </header>
+
+    <!-- شريط البحث في الـ Header -->
+    <div class="header-search-bar-wrapper" id="headerSearchBarWrapper" style="display: none;">
+        <div class="header-search-bar">
+            <input type="text" id="headerGlobalSearchInput" placeholder="Search by title, author, or description..."
+                onkeyup="performHeaderSearch()">
+            <button class="btn-close-search" onclick="closeHeaderSearchBar()">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- قسم عرض نتائج البحث -->
+    <section class="header-search-results-section" id="headerSearchResultsSection" style="display: none;">
+        <div id="globalSearchResults" class="global-search-results">
+            <!-- النتائج ستظهر هنا -->
+        </div>
+    </section>
 
     <section id="heroSection" class="hero">
         <div id="heroBg" class="hero-bg"></div>
